@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — E-com</title>
+  <meta name="description" content="Browse our full range of products filtered by category and price on E-com." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">E-com</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+      </ul>
+      <div class="nav-cart" id="nav-cart-btn">
+        <svg class="cart-icon-svg" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Cart
+        <span class="cart-count" id="cart-count">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1 id="page-category-title">All Products</h1>
+      <p id="page-category-sub">Showing all available items</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <div class="category-tabs-wrap">
+    <div class="category-tabs" id="category-tabs">
+      <button class="tab-btn active" data-cat="All" id="tab-All">All</button>
+      <button class="tab-btn" data-cat="Electronics" id="tab-Electronics">Electronics</button>
+      <button class="tab-btn" data-cat="Clothing" id="tab-Clothing">Clothing</button>
+      <button class="tab-btn" data-cat="Accessories" id="tab-Accessories">Accessories</button>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <main class="products-layout">
+
+    <!-- SIDEBAR FILTER -->
+    <aside class="filter-sidebar" id="filter-sidebar">
+      <div class="filter-card">
+        <h3 class="filter-title">Price Range</h3>
+        <div class="price-display">
+          <span>&#8377;0</span>
+          <span id="price-val">&#8377;4,000</span>
+        </div>
+        <input type="range" id="price-slider" class="price-slider" min="0" max="4000" value="4000" step="50" />
+        <div class="slider-labels"><span>Min</span><span>Max</span></div>
+
+        <div class="filter-divider"></div>
+
+        <h3 class="filter-title">Category</h3>
+        <div class="filter-radio-group" id="sidebar-cats">
+          <label class="radio-label"><input type="radio" name="cat" value="All" checked id="radio-All" /> All</label>
+          <label class="radio-label"><input type="radio" name="cat" value="Electronics" id="radio-Electronics" /> Electronics</label>
+          <label class="radio-label"><input type="radio" name="cat" value="Clothing" id="radio-Clothing" /> Clothing</label>
+          <label class="radio-label"><input type="radio" name="cat" value="Accessories" id="radio-Accessories" /> Accessories</label>
+        </div>
+
+        <button class="btn-reset" id="btn-reset">Reset Filters</button>
+      </div>
+    </aside>
+
+    <!-- PRODUCT GRID -->
+    <section class="products-section">
+      <div class="results-bar">
+        <span id="results-count">12 products found</span>
+        <button class="filter-toggle-btn" id="filter-toggle-btn" onclick="toggleSidebar()">Filters</button>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">&#128517;</div>
+        <p>No products match your filters.</p>
+        <button class="btn-primary" onclick="resetFilters()">Reset Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 E-com. All rights reserved.</p>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">Your Cart</h2>
+      <button class="cart-close-btn" id="cart-close-btn" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-items-wrap" id="cart-items-wrap"></div>
+    <div class="cart-drawer-footer" id="cart-drawer-footer" style="display:none;">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cart-total">&#8377;0</strong>
+      </div>
+      <button class="btn-primary cart-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
